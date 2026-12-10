@@ -1,5 +1,5 @@
 # renovate: datasource=docker depName=denoland/deno
-ARG DENO_VERSION=2.9.8
+ARG DENO_VERSION=2.9.9
 
 FROM gradle:jdk25 AS build
 ARG VERSION
