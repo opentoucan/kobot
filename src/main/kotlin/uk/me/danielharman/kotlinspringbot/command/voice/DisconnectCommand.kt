@@ -5,8 +5,8 @@ import uk.me.danielharman.kotlinspringbot.command.interfaces.Command
 import uk.me.danielharman.kotlinspringbot.command.interfaces.ISlashCommand
 import uk.me.danielharman.kotlinspringbot.events.DiscordMessageEvent
 import uk.me.danielharman.kotlinspringbot.helpers.Embeds
-import uk.me.danielharman.kotlinspringbot.helpers.Failure
-import uk.me.danielharman.kotlinspringbot.helpers.Success
+import uk.me.danielharman.kotlinspringbot.helpers.onFailure
+import uk.me.danielharman.kotlinspringbot.helpers.onSuccess
 import uk.me.danielharman.kotlinspringbot.services.DiscordActionService
 
 @Component
@@ -22,10 +22,10 @@ class DisconnectCommand(
             return
         }
 
-        when (val channel = discordActionService.getBotVoiceChannel(event.guild.id)) {
-            is Success -> event.guild.audioManager.openAudioConnection(channel.value)
-            is Failure<*> -> {}
-        }
+        discordActionService
+            .getBotVoiceChannel(event.guild.id)
+            .onSuccess { channel -> event.guild.audioManager.openAudioConnection(channel) }
+            .onFailure { reason -> logger.debug("Could not get bot voice channel in guild ${event.guild.id}: $reason") }
 
         if (guild.audioManager.isConnected) {
             guild.audioManager.closeAudioConnection()
