@@ -153,7 +153,7 @@ class YoutubeAudioService(
                     target,
                 ),
             )
-        return result.flatMap { parseMetadata(it) }
+        return result.flatMap(::parseMetadata)
     }
 
     private fun parseMetadata(stdout: String): OperationResult<VideoMetadata, String> {

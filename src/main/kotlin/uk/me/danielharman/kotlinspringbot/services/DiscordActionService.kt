@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service
 import uk.me.danielharman.kotlinspringbot.helpers.Failure
 import uk.me.danielharman.kotlinspringbot.helpers.OperationResult
 import uk.me.danielharman.kotlinspringbot.helpers.Success
+import uk.me.danielharman.kotlinspringbot.helpers.flatMap
 import uk.me.danielharman.kotlinspringbot.listeners.MoveListener
 import uk.me.danielharman.kotlinspringbot.objects.DiscordObject
 
@@ -47,23 +48,17 @@ class DiscordActionService {
         return Success(guild)
     }
 
-    fun getBotVoiceChannel(guildId: String): OperationResult<VoiceChannel, String> {
-        return when (val guild = getGuild(guildId)) {
-            is Failure -> Failure(guild.reason)
-
-            is Success -> {
-                val channel =
-                    guild.value
-                        .retrieveMemberById(DiscordObject.jda.selfUser.id)
-                        .complete()
-                        ?.voiceState
-                        ?.channel
-                return if (channel == null) {
-                    Failure("Could not find channel")
-                } else {
-                    Success(channel.asVoiceChannel())
-                }
-            }
+    fun getBotVoiceChannel(guildId: String): OperationResult<VoiceChannel, String> = getGuild(guildId).flatMap { guild ->
+        val channel =
+            guild
+                .retrieveMemberById(DiscordObject.jda.selfUser.id)
+                .complete()
+                ?.voiceState
+                ?.channel
+        if (channel == null) {
+            Failure("Could not find channel")
+        } else {
+            Success(channel.asVoiceChannel())
         }
     }
 

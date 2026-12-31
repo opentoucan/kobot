@@ -2,6 +2,7 @@ package uk.me.danielharman.kotlinspringbot.helpers
 
 import org.hamcrest.MatcherAssert.assertThat
 import org.hamcrest.Matchers.`is`
+import org.hamcrest.Matchers.nullValue
 import org.junit.jupiter.api.Test
 
 internal class OperationResultTest {
@@ -53,6 +54,12 @@ internal class OperationResultTest {
     @Test
     fun getOrElseShouldUseFallbackWithReasonForFailure() {
         assertThat(failure.getOrElse { it.length }, `is`(6))
+    }
+
+    @Test
+    fun getOrElseShouldAllowWiderFallbackTypeWithoutAnnotation() {
+        val fallback = failure.getOrElse { null }
+        assertThat(fallback, nullValue())
     }
 
     @Test

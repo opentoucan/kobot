@@ -32,7 +32,7 @@ class BotInfoCommand(
         val build =
             Embeds
                 .infoEmbedBuilder()
-                .appendDescription("Bot version: ${botVersion}\n Bot uptime: $botUptime")
+                .appendDescription("Bot version: $botVersion\n Bot uptime: $botUptime")
                 .build()
         event.channel.sendMessageEmbeds(build).queue()
     }

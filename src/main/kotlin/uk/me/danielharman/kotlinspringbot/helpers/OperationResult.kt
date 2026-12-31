@@ -23,7 +23,7 @@ inline fun <T, E, R> OperationResult<T, E>.flatMap(transform: (T) -> OperationRe
 }
 
 /** Returns the value of a [Success], or the result of [onFailure] for a [Failure]. */
-inline fun <T, E> OperationResult<T, E>.getOrElse(onFailure: (E) -> T): T = when (this) {
+inline fun <R, T : R, E> OperationResult<T, E>.getOrElse(onFailure: (E) -> R): R = when (this) {
     is Success -> value
     is Failure -> onFailure(reason)
 }

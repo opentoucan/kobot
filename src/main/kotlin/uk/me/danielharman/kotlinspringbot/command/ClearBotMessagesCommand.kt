@@ -19,7 +19,7 @@ class ClearBotMessagesCommand(
 ) : Command("clear", "Clear command invocations and bot messages"),
     ISlashCommand {
     override fun execute(event: DiscordMessageEvent) {
-        val selfId: String? =
+        val selfId =
             discordService.getSelfUser().map { it.id }.getOrElse { reason ->
                 logger.warn("Could not get the bot's own user, only clearing other bot and command messages: $reason")
                 null
