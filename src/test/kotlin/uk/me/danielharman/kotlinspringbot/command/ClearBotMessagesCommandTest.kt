@@ -37,6 +37,7 @@ internal class ClearBotMessagesCommandTest {
     ): Pair<Message, AuditableRestAction<Void>> {
         val message = mock(Message::class.java)
         val author = mock(User::class.java)
+
         @Suppress("UNCHECKED_CAST")
         val deleteAction = mock(AuditableRestAction::class.java) as AuditableRestAction<Void>
         `when`(author.id).thenReturn(authorId)
@@ -51,6 +52,7 @@ internal class ClearBotMessagesCommandTest {
         val event = mock(DiscordMessageEvent::class.java)
         val channel = mock(MessageChannel::class.java)
         val history = mock(MessageHistory::class.java)
+
         @Suppress("UNCHECKED_CAST")
         val retrieveAction = mock(RestAction::class.java) as RestAction<List<Message>>
         `when`(event.channel).thenReturn(channel)
